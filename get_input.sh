@@ -1,6 +1,6 @@
 #!/bin/bash
 echo Начинаем генерацию input.txt
-clip < input.txt
+cat /dev/clipboard > input.txt
 if [ $? -eq 0 ]; then
     echo "input.txt успешно создан!"
     echo "Это Windows" 
