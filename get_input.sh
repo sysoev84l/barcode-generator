@@ -1,6 +1,6 @@
 #!/bin/bash
 echo Начинаем генерацию input.txt
-clip > input.txt
+clip < input.txt
 if [ $? -eq 0 ]; then
     echo "input.txt успешно создан!"
     echo "Это Windows" 
@@ -8,7 +8,7 @@ if [ $? -eq 0 ]; then
 else
     echo "Произошла ошибка: код $?"
 fi
-xclip -o > input.txt
+xclip -o -sel clip > input.txt
 if [ $? -eq 0 ]; then
     echo "input.txt успешно создан!"
     echo "Это Linux" 
