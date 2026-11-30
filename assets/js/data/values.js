@@ -1,8 +1,7 @@
 const values = [
-"545654",
-"214212",
-"855454",
-"445454", "656556",
-"442122",
-"544545", "123457"
+"h2 {",
+"                font-family: ElizabetaModern", "",
+"                letter-spacing: 3px", "",
+"                text-transform: uppercase", "",
+"            }"
 ]
