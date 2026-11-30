@@ -1,3 +1,3 @@
 const values = [
-"let's try it on Linux"
+"get scripts work through bash"
 ]
