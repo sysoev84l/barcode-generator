@@ -1,13 +1,19 @@
 #!/bin/bash
 echo Начинаем генерацию input.txt
 
-cat /dev/clipboard > input.txt
-if [ $? -eq 0 ]; then
-    echo "input.txt успешно создан!"
-    exit 1
+if [ -d /dev/clipboard ]; then
+    echo "/dev/clipboard exists and is a directory"
+    cat /dev/clipboard > input.txt
+    if [ $? -eq 0 ]; then
+        echo "input.txt успешно создан!"
+        exit 1
+    # else
+    # echo "Произошла ошибка: код $?"
+    fi
 else
-    echo "Произошла ошибка: код $?"
+    echo "/dev/clipboard does not exist or is not a directory"
 fi
+
 
 xclip -o -sel clip > input.txt
 if [ $? -eq 0 ]; then
