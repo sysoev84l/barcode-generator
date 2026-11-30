@@ -5,6 +5,7 @@ if [ -d /dev/clipboard ]; then
     echo "/dev/clipboard exists and is a directory"
     cat /dev/clipboard > input.txt
     if [ $? -eq 0 ]; then
+        echo "Works Windows"
         echo "input.txt успешно создан!"
         exit 1
     else
@@ -12,6 +13,7 @@ if [ -d /dev/clipboard ]; then
     fi
 else
     echo "/dev/clipboard does not exist or is not a directory"
+    echo "try get on Linux"
 fi
 
 
