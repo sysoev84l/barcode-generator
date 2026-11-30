@@ -7,8 +7,8 @@ if [ -d /dev/clipboard ]; then
     if [ $? -eq 0 ]; then
         echo "input.txt успешно создан!"
         exit 1
-    # else
-    # echo "Произошла ошибка: код $?"
+    else
+    echo "Произошла ошибка: код $?"
     fi
 else
     echo "/dev/clipboard does not exist or is not a directory"
