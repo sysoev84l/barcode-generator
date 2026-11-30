@@ -1,10 +1,5 @@
 #!/bin/bash
 ./get_input.sh
-if [ $? -eq 0 ]; then
-    echo "input.txt успешно сгенерирован!"
-else
-    echo "Произошла ошибка: код $?"
-fi
 ./get_values.sh
 if [ $? -eq 0 ]; then
     echo "values.js успешно сгенерирован!"
