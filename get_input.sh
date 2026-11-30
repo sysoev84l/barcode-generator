@@ -13,7 +13,7 @@ if [ -d /dev/clipboard ]; then
     fi
 else
     echo "/dev/clipboard does not exist or is not a directory"
-    echo "try get on Linux"
+    echo "let's try it on Linux"
 fi
 
 
