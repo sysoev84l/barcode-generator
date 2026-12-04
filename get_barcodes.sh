@@ -12,7 +12,7 @@ if [ -z "$1" ]; then
     echo "Скрипт ./git_pull.sh не отработает"
     exit 1
 fi
-./git_pull.sh $1
+./git_push.sh $1
 if [ $? -eq 0 ]; then
     echo "Коммит $1 успешно создан!"
 else
