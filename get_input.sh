@@ -2,7 +2,7 @@
 echo Начинаем генерацию input.txt
 
 if [[ -e /dev/clipboard && -r /dev/clipboard ]]; then
-
+    echo dfsfd
     cat /dev/clipboard > input.txt
 
     if [ $? -eq 0 ]; then
