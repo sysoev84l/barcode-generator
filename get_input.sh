@@ -13,13 +13,13 @@ if [[ -e /dev/clipboard && -r /dev/clipboard ]]; then
         echo "Произошла ошибка: код $?"
         echo "let's try it on Linux"
     fi
+fi    
     xclip -o -sel clip > input.txt
     if [ $? -eq 0 ]; then
         echo "input.txt успешно создан!"
             exit 1
         else
             echo "Произошла ошибка: код $?"
-        fi
 fi
 # if [ -d /dev/clipboard ]; then
 #     echo "/dev/clipboard exists and is a directory"
