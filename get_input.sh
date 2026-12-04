@@ -2,7 +2,6 @@
 echo Начинаем генерацию input.txt
 
 if [[ -e /dev/clipboard && -r /dev/clipboard ]]; then
-    echo dfsfd
     cat /dev/clipboard > input.txt
 
     if [ $? -eq 0 ]; then
@@ -14,12 +13,12 @@ if [[ -e /dev/clipboard && -r /dev/clipboard ]]; then
         echo "let's try it on Linux"
     fi
 fi    
-    xclip -o -sel clip > input.txt
-    if [ $? -eq 0 ]; then
-        echo "input.txt успешно создан!"
-            exit 1
-        else
-            echo "Произошла ошибка: код $?"
+xclip -o -sel clip > input.txt
+if [ $? -eq 0 ]; then
+    echo "input.txt успешно создан!"
+        exit 1
+    else
+        echo "Произошла ошибка: код $?"
 fi
 # if [ -d /dev/clipboard ]; then
 #     echo "/dev/clipboard exists and is a directory"
@@ -32,5 +31,5 @@ fi
 #    echo "input.txt успешно создан!"
 #    exit 1
 #else
-    echo "Произошла ошибка: код $?"
+#    echo "Произошла ошибка: код $?"
 #fi
