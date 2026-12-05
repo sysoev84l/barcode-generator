@@ -11,8 +11,8 @@ if [[ -e /dev/clipboard && -r /dev/clipboard ]]; then
     else
         echo "Произошла ошибка: код $?"
     fi
+    else echo "let's try it on Linux"
 fi    
-echo "let's try it on Linux"
 xclip -o -sel clip > input.txt
 if [ $? -eq 0 ]; then
     echo "input.txt успешно создан!"

@@ -1,6 +1,3 @@
 const values = [
-"66566", "545454",
-"66565",
-"12211",
-"24545"
+"echo "let's try it on Linux""
 ]
