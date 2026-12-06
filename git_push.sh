@@ -1,10 +1,18 @@
-#!/bin/bash
-if [ -z "$1" ]; then
-    echo "Ошибка: первый параметр отсутствует."
-    echo "Использование: ./git_pull.sh <текст>"
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+if (($# == 0)); then
+    echo "Ошибка: сообщение коммита не указано." >&2
+    echo "Использование: $0 <сообщение коммита>" >&2
     exit 1
 fi
-echo "Начинаем создовать коммит $1!"
-git add .
-git commit -m "$1"
+
+commit_message="$*"
+
+echo "Создаём коммит: $commit_message"
+
+# При сбое любой команды скрипт завершится, не выполняя последующие шаги.
+git add --all
+git commit -m "$commit_message"
 git push
