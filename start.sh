@@ -20,9 +20,10 @@ if (($# == 0)) || [[ -z "$1" ]]; then
     exit 1
 fi
 
+commit_message="$*"
 echo "Запускаем ./git_push.sh с текстом коммита"
-if ./git_push.sh "$1"; then
-    echo "Коммит «$1» успешно создан!"
+if ./git_push.sh "$commit_message"; then
+    echo "Коммит «$commit_message» успешно создан!"
 else
     status=$?
     echo "Произошла ошибка при создании коммита: код ${status}" >&2
