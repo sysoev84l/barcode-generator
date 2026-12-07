@@ -13,10 +13,10 @@ else
 fi
 
 if google-chrome "index.html"; then
-    echo "The barcodes are ready!"
+    echo "The barcodes are ready from Linux!!"
 else
     start chrome "$(pwd)/index.html"
-    echo "The barcodes are ready!"
+    echo "The barcodes are ready from Windows!!"
 fi
 
 
