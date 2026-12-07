@@ -16,6 +16,7 @@ if google-chrome "index.html"; then
     echo "The barcodes are ready!"
 else
     start chrome "$(pwd)/index.html"
+    echo "The barcodes are ready!"
 fi
 
 
