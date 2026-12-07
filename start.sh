@@ -12,9 +12,7 @@ else
     exit "$status"
 fi
 
-google-chrome index.html
-
-if [ $? -eq 0 ]; then
+if google-chrome "index.html"; then
     echo "The barcodes are ready!"
 else
     start chrome "$(pwd)/index.html"
