@@ -19,7 +19,7 @@ if command -v google-chrome >/dev/null 2>&1; then
         echo "Не удалось открыть index.html в Google Chrome." >&2
     fi
 elif command -v start >/dev/null 2>&1; then
-    if start "" "$(pwd)/index.html"; then
+    if start chrome "$(pwd)/index.html"; then
         echo "Штрихкоды открыты в браузере Windows."
     else
         echo "Не удалось открыть index.html в браузере Windows." >&2
