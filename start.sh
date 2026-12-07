@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 if ./get_barcodes.sh; then
-    echo "Штрихкоды успешно сгениририровны!"
+    echo "Штрихкоды успешно сгенерирированы!"
 else
     echo "Произошла ошибка: код $?"
 fi
