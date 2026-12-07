@@ -4,29 +4,29 @@
 # или ошибке в конвейере.
 set -Eeuo pipefail
 
-if ./get_barcodes.sh; then
-    echo "Штрихкоды успешно сгенерированы!"
-else
+if ! ./get_barcodes.sh; then
     status=$?
     echo "Произошла ошибка при генерации штрихкодов: код ${status}" >&2
     exit "$status"
 fi
+echo "Штрихкоды успешно сгенерированы!"
 
-if google-chrome "index.html"; then
-    echo "The barcodes are ready from Linux!!"
+# Открываем HTML-файл в доступном браузере.
+if command -v google-chrome >/dev/null 2>&1; then
+    if google-chrome "index.html"; then
+        echo "Штрихкоды открыты в Linux."
+    else
+        echo "Не удалось открыть index.html в Google Chrome." >&2
+    fi
+elif command -v start >/dev/null 2>&1; then
+    if start "" "$(pwd)/index.html"; then
+        echo "Штрихкоды открыты в браузере Windows."
+    else
+        echo "Не удалось открыть index.html в браузере Windows." >&2
+    fi
 else
-    start chrome "$(pwd)/index.html"
-    echo "The barcodes are ready from Windows!!"
+    echo "Браузер не найден. Откройте файл $(pwd)/index.html вручную." >&2
 fi
-
-
-# start chrome "$(pwd)/index.html"
-# if [ $? -eq 0 ]; then
-#     echo "The barcodes are ready!"
-# else
-#     google-chrome "$pwd/index.html"
-#     echo "The barcodes are ready!"
-# fi
 
 
 
@@ -38,7 +38,9 @@ if (($# == 0)) || [[ -z "$1" ]]; then
     exit 1
 fi
 
+# Сохраняем все аргументы как единый текст сообщения коммита.
 commit_message="$*"
+
 echo "Запускаем ./git_push.sh с текстом коммита"
 if ./git_push.sh "$commit_message"; then
     echo "Коммит «$commit_message» успешно создан!"
