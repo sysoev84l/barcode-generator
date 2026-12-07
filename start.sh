@@ -12,6 +12,25 @@ else
     exit "$status"
 fi
 
+google-chrome index.html
+
+if [ $? -eq 0 ]; then
+    echo "The barcodes are ready!"
+else
+    start chrome "$(pwd)/index.html"
+fi
+
+
+# start chrome "$(pwd)/index.html"
+# if [ $? -eq 0 ]; then
+#     echo "The barcodes are ready!"
+# else
+#     google-chrome "$pwd/index.html"
+#     echo "The barcodes are ready!"
+# fi
+
+
+
 if (($# == 0)) || [[ -z "$1" ]]; then
     echo "Ошибка: первый параметр отсутствует" >&2
     echo "Скрипт ./git_push.sh не будет запущен" >&2
