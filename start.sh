@@ -22,12 +22,23 @@ echo "Штрихкоды успешно сгенерированы!"
 # Открываем HTML-файл в доступном браузере.
 if command -v google-chrome >/dev/null 2>&1; then
     nohup google-chrome index.html > /dev/null 2>&1 &
-    # if google-chrome "index.html"; then
-    #     echo "Штрихкоды открыты в Linux."
-    # else
-    #     echo "Не удалось открыть index.html в Google Chrome." >&2
-    # fi
-elif command -v start >/dev/null 2>&1; then
+    
+    if [ $? -eq 0 ]; then
+        echo "Штрихкоды открыты в Linux."
+    else
+        echo "Не удалось открыть index.html в Google Chrome." >&2
+    fi
+fi
+
+# if google-chrome "index.html"; then
+#     echo "Штрихкоды открыты в Linux."
+# else
+#     echo "Не удалось открыть index.html в Google Chrome." >&2
+# fi
+
+# elif command -v start >/dev/null 2>&1; then
+if command -v start >/dev/null 2>&1; then
+    
     if start chrome "$(pwd)/index.html"; then
         echo "Штрихкоды открыты в браузере Windows."
     else

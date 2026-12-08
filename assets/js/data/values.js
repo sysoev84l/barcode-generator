@@ -1,4 +1,4 @@
 const values = [
-  "55555",
-  "66666"
+  "elif command -v start >/dev/null 2>&1",
+  " then"
 ];
