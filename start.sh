@@ -21,6 +21,7 @@ echo "Штрихкоды успешно сгенерированы!"
 
 # Открываем HTML-файл в доступном браузере.
 if command -v google-chrome >/dev/null 2>&1; then
+    echo "Google Chrome is installed"
     nohup google-chrome index.html > /dev/null 2>&1 &
     
     if [ $? -eq 0 ]; then
