@@ -29,6 +29,20 @@ if command -v google-chrome >/dev/null 2>&1; then
     else
         echo "Не удалось открыть index.html в Google Chrome." >&2
     fi
+
+else
+
+    if command -v start >/dev/null 2>&1; then
+        
+        if start chrome "$(pwd)/index.html"; then
+            echo "Штрихкоды открыты в браузере Windows."
+        else
+            echo "Не удалось открыть index.html в браузере Windows." >&2
+        fi
+    else
+        echo "Браузер не найден. Откройте файл $(pwd)/index.html вручную." >&2
+    fi
+   
 fi
 
 # if google-chrome "index.html"; then
@@ -38,16 +52,6 @@ fi
 # fi
 
 # elif command -v start >/dev/null 2>&1; then
-if command -v start >/dev/null 2>&1; then
-    
-    if start chrome "$(pwd)/index.html"; then
-        echo "Штрихкоды открыты в браузере Windows."
-    else
-        echo "Не удалось открыть index.html в браузере Windows." >&2
-    fi
-else
-    echo "Браузер не найден. Откройте файл $(pwd)/index.html вручную." >&2
-fi
 
 
 
