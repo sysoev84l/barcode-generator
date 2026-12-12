@@ -26,7 +26,7 @@ if [[ -n "$clipboard_source" ]]; then
         exit "$status"
     fi
 else
-    if xclip -out -selection clipboard > "$output_file"; then
+    if xclip -o -selection clipboard > "$output_file"; then
         echo "Данные скопированы из буфера обмена Linux."
     else
         status=$?
