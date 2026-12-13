@@ -5,12 +5,13 @@
 //** 2) Fixes scroll animation not working in Opera. 
 
 /*
-// declared in main.js
+// url declared in main.js
 let hostName = window.location.href; 
 if (hostName.endsWith('/index.html')) hostName = hostName.replace(/index.html$/, "")
 */
-let serverName = pageUrl;
-if (pageUrl.endsWith('/index.html'.toLocaleLowerCase())) serverName = pageUrl.toLowerCase().replace(/index.html$/, "");
+const url = window.location.href;
+let serverName = url;
+if (url.endsWith('/index.html'.toLocaleLowerCase())) serverName = url.toLowerCase().replace(/index.html$/, "");
 
 var scrolltotop={
 	//startline: Integer. Number of pixels from top of doc scrollbar is scrolled before showing control
