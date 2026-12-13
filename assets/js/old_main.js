@@ -32,6 +32,8 @@ values.forEach((value, i) => {
             fontSize: 18
         });
     } catch (e) {
+        // Удаляем пустую обёртку, если генерация штрихкода завершилась ошибкой.
+        wrapper.remove();
         console.error(`Не удалось сгенерировать штрихкод для "${value}":`, e.message);
     }
 });
