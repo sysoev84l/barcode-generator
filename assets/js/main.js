@@ -1,37 +1,40 @@
-const hostName = document.location.href;
-const hostNameLink = document.querySelector('.host-name');
-hostNameLink.href = hostName;
-hostNameLink.innerHTML = hostName;
+const pageUrl = window.location.href;
+const hostNameLink = document.querySelector(".host-name");
 const container = document.querySelector("#barcodes");
 
-values.forEach((value, i) => {
-    // Обёртка с подписью
-    const wrapper = document.createElement("div");
-    wrapper.className = "barcode-item";
+if (hostNameLink) {
+    // Используем textContent, чтобы URL отображался как текст и не интерпретировался как HTML.
+    hostNameLink.href = pageUrl;
+    hostNameLink.textContent = pageUrl;
+}
 
-    // SVG-элемент для штрихкода
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.id = `barcode-${i}`;
-    wrapper.appendChild(svg);
+if (!container) {
+    console.error('Контейнер "#barcodes" не найден.');
+} else if (typeof JsBarcode !== "function") {
+    console.error("Библиотека JsBarcode не загружена.");
+} else {
+    values.forEach((value, index) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "barcode-item";
 
-    // Подпись значением
-    //const label = document.createElement("p");
-    //label.textContent = value;
-    //wrapper.appendChild(label);
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.id = `barcode-${index}`;
+        wrapper.appendChild(svg);
+        container.appendChild(wrapper);
 
-    container.appendChild(wrapper);
-
-    // Генерация штрихкода
-    try {
-        JsBarcode(svg, value, {
-            format: "CODE128",     // авто-режим, принимает любые ASCII-строки
-            width: 2,
-            height: 100,
-            displayValue: true,
-            margin: 5,
-            fontSize: 18
-        });
-    } catch (e) {
-        console.error(`Не удалось сгенерировать штрихкод для "${value}":`, e.message);
-    }
-});
+        try {
+            JsBarcode(svg, String(value), {
+                format: "CODE128",
+                width: 2,
+                height: 100,
+                displayValue: true,
+                margin: 5,
+                fontSize: 18
+            });
+        } catch (error) {
+            // Удаляем пустую обёртку, если генерация штрихкода завершилась ошибкой.
+            wrapper.remove();
+            console.error(`Не удалось сгенерировать штрихкод для "${value}":`, error);
+        }
+    });
+}
