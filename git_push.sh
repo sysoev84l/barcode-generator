@@ -3,16 +3,25 @@
 set -Eeuo pipefail
 
 if (($# == 0)); then
-    echo "Ошибка: сообщение коммита не указано." >&2
-    echo "Использование: $0 <сообщение коммита>" >&2
+    printf 'Ошибка: сообщение коммита не указано.\n' >&2
+    printf 'Использование: %s <сообщение коммита>\n' "$0" >&2
     exit 1
 fi
 
 commit_message="$*"
 
-echo "Создаём коммит: $commit_message"
+if [[ -z ${commit_message//[[:space:]]/} ]]; then
+    printf 'Ошибка: сообщение коммита не может быть пустым.\n' >&2
+    exit 1
+fi
 
-# При сбое любой команды скрипт завершится, не выполняя последующие шаги.
+if ! git rev-parse --show-toplevel >/dev/null 2>&1; then
+    printf 'Ошибка: текущая директория не находится внутри рабочего дерева Git.\n' >&2
+    exit 1
+fi
+
+printf 'Создаём коммит: %s\n' "$commit_message"
+
 git add --all
 git commit -m "$commit_message"
 git push
