@@ -54,6 +54,7 @@ function renderBarcodes() {
 
             container.appendChild(wrapper);
         } catch (error) {
+            
             console.error(`Не удалось сгенерировать штрихкод для "${value}":`, error);
         }
     });
