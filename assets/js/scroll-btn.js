@@ -9,8 +9,8 @@
 let hostName = window.location.href; 
 if (hostName.endsWith('/index.html')) hostName = hostName.replace(/index.html$/, "")
 */
-let serverName = hostName;
-if (hostName.endsWith('/index.html'.toLocaleLowerCase())) serverName = hostName.toLowerCase().replace(/index.html$/, "");
+let serverName = pageUrl;
+if (pageUrl.endsWith('/index.html'.toLocaleLowerCase())) serverName = pageUrl.toLowerCase().replace(/index.html$/, "");
 
 var scrolltotop={
 	//startline: Integer. Number of pixels from top of doc scrollbar is scrolled before showing control
