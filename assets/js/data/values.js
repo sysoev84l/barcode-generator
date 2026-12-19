@@ -1,3 +1,3 @@
 const values = [
-  "https://github.com/sysoev84l/barcode-generator.git"
+  "git clone --origin github https://github.com/sysoev84l/barcode-generator.git"
 ];
