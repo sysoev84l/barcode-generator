@@ -24,4 +24,5 @@ printf 'Создаём коммит: %s\n' "$commit_message"
 
 git add --all
 git commit -m "$commit_message"
-git push
+git push -u github master
+git push -u gitverse master
