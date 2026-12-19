@@ -8,6 +8,8 @@
 ## git remote add gitverse git@gitverse.ru:sysoev84l/barcode-generator.git
 ## https://github.com/sysoev84l/barcode-generator.git
 ## https://gitverse.ru/sysoev84l/barcode-generator.git
+## https://gitverse.ru/sysoev84l/barcode-generator.git
+## https://gitverse.ru/sysoev84l/barcode-generator.git
 ## git clone --origin github https://github.com/sysoev84l/barcode-generator.git
 
 
