@@ -1,5 +1,13 @@
 #!/usr/bin/env bash
 
+# This is an instruction. 
+## git remote -v
+## git remote remove // все удаленные репозитории
+## git branch -M master
+## git remote add github git@github.com:sysoev84l/barcode-generator.git
+## git remote add gitverse git@gitverse.ru:sysoev84l/barcode-generator.git
+
+
 set -Eeuo pipefail
 
 if (($# == 0)); then
