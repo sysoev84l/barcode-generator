@@ -1,3 +1,3 @@
 const values = [
-  "Senior full stack developer"
+  "https://gitverse.ru/sysoev84l/barcode-generator.git"
 ];
