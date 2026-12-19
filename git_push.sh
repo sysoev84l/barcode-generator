@@ -7,6 +7,7 @@
 ## git remote add github git@github.com:sysoev84l/barcode-generator.git
 ## git remote add gitverse git@gitverse.ru:sysoev84l/barcode-generator.git
 ## https://github.com/sysoev84l/barcode-generator.git
+## git clone -- origin github https://github.com/sysoev84l/barcode-generator.git
 
 
 set -Eeuo pipefail
